@@ -1,4 +1,4 @@
-package ShopCart.Submit;
+package ShopCart.Base;
 
 import Project.resources.ExtentReportsNg;
 import com.aventstack.extentreports.ExtentReports;
@@ -9,9 +9,7 @@ import org.testng.ITestContext;
 import org.testng.ITestListener;
 import org.testng.ITestResult;
 
-import java.io.IOException;
-
-public class Listeners extends SubmitPage implements ITestListener {
+public class Listeners extends BaseTest implements ITestListener {
     ExtentTest test;
     ExtentReports extent=ExtentReportsNg.getReportData();
     ThreadLocal<ExtentTest> extent1=new ThreadLocal<>();//this use to remove the concurrency during the parella test .
@@ -47,7 +45,7 @@ public void onTestSuccess(ITestResult result){
         String filepath=null;
         try {
             filepath=getScreenShort(result.getMethod().getMethodName(),driver);
-        } catch (IOException e) {
+        } catch (Exception e) {
             e.printStackTrace();
             throw new RuntimeException(e);
         }
@@ -69,3 +67,10 @@ public void onTestSuccess(ITestResult result){
     }
 
 }
+
+
+//what is thread local why it is used
+//what is file and fileutils and uses
+//why we use flush();
+//functionality of printStackTrace
+//what is getField() ;

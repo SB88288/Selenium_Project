@@ -1,5 +1,5 @@
 package ShopCart.TestCases;
-import ShopCart.Submit.SubmitPage;
+import ShopCart.Base.BaseTest;
 import ShopCartPOM.*;
 import org.openqa.selenium.WebElement;
 import org.testng.Assert;
@@ -10,7 +10,7 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 
-public class TestPage extends SubmitPage {
+public class TestPage extends BaseTest {
 //    void main(String[] args) throws InterruptedException {
 //        String productName = "ZARA COAT 3";
 //        String Email = "sb882888@gmail.com";
@@ -36,9 +36,9 @@ public class TestPage extends SubmitPage {
 //        driver.quit();
 //
 //    }
-
-
 //    this using beacuse when json file is not created
+
+
 //String productName = "ZARA COAT 3";
 //    String Email = "sb882888@gmail.com";
 //    String Password = "Sb@12345";
@@ -48,7 +48,7 @@ public class TestPage extends SubmitPage {
     String Email;
     String Password;
     String country="ind";
-    @Test(dataProvider="getData",groups = "testng1")
+    @Test(dataProvider= "JsonData",groups = "testng1")
     public void Submitpage(HashMap<String,String>input) throws IOException, InterruptedException {
 //        String productName = "ZARA COAT 3";
 //        String Email = "sb882888@gmail.com";
@@ -78,7 +78,7 @@ public class TestPage extends SubmitPage {
     @DataProvider
 //    What dataProvider does in testNg?
 //=Basicaly help you to drive the data and pass the multiple data set.
-    public Object[][] getData() throws IOException {
+    public Object[][] JsonData() throws IOException {
 //        HashMap<String,String> hash=new HashMap<String,String>();
 //        hash.put("Email","sb882888@gmail.com");
 //        hash.put("Password","Sb@12345");

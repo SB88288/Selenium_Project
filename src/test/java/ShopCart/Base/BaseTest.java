@@ -1,4 +1,4 @@
-package ShopCart.Submit;
+package ShopCart.Base;
 
 import ShopCartPOM.LoginPage;
 import org.apache.commons.io.FileUtils;
@@ -21,14 +21,14 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Properties;
 
-public class SubmitPage {
+public class BaseTest {
    public  WebDriver driver;
     public LoginPage log;
-    public void getvalue() throws IOException {
+    public void getValue() throws IOException {
         Properties pros=new Properties();
         FileInputStream Stream=new FileInputStream("D:\\Selenium\\Project1\\src\\main\\java\\Project\\resources\\Global.Propertise");
         pros.load(Stream);
-        String browserName=pros.getProperty("browser");
+        String browserName=System.getProperty("browser")!=null ? System.getProperty("browser") :pros.getProperty("browser");
         if(browserName.equalsIgnoreCase("chrome")){
             driver=new ChromeDriver();
         } else if (browserName.equalsIgnoreCase("firefox")) {
@@ -43,7 +43,7 @@ public class SubmitPage {
     }
     @BeforeMethod
     public LoginPage getLanding() throws IOException {
-        getvalue();
+        getValue();
         log=new LoginPage(driver);
         log.Goto();
         return log;
@@ -59,7 +59,7 @@ public class SubmitPage {
         return Data;
     }
 //It is take a screen short where testcase is failed
-    public String gtScreenShort(String testCaseName, WebDriver driver) throws IOException {
+    public String getScreenShort(String testCaseName, WebDriver driver) throws IOException {
         TakesScreenshot ts=(TakesScreenshot) driver;
         File f=ts.getScreenshotAs(OutputType.FILE);
         File file=new File(System.getProperty("user.dir")+"//reports//"+ testCaseName+".png");

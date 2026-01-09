@@ -3,7 +3,7 @@
 <suite name="All Test Suite">
     <test name="ErrorPage">
         <classes>
-            <class name="ShopCart.TestCases.ErrorPage">
+            <class name="ShopCart.TestCases.ErrorTest">
                 <methods>
                     <include name="getError"/>
                     <include name="getProductError"/>

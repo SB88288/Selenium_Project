@@ -15,10 +15,10 @@ public class ProductPage extends AbstractPage {
         this.driver=driver;
         PageFactory.initElements(driver,this);
     }
-//    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+    //    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
 //        wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(By.cssSelector(".card-body b")));
     @FindBy(css=".card-body")
-List<WebElement> products;
+    List<WebElement> products;
     By productBy=By.cssSelector(".card-body b");
     By show=By.id("toast-container");
 
@@ -30,12 +30,20 @@ List<WebElement> products;
         return products;
     }
     public WebElement getProduct(String productName){
-        WebElement boult = products.stream().filter(product -> product.findElement(By.cssSelector("b")).getText().equals(productName)).findFirst().orElse(null);
-        return boult;
+        return Products().stream()
+                .filter(product ->
+                        product.findElement(By.cssSelector("b"))
+                                .getText()
+                                .equalsIgnoreCase(productName))
+                .findFirst()
+                .orElse(null);
     }
-    public void getclick(String productName) throws InterruptedException {
-        WebElement boult=getProduct(productName);
-        boult.findElement(By.cssSelector(".card-body button:last-of-type")).click();
+    public void getclick(String productName){
+        WebElement product=getProduct(productName);
+        if (product == null) {
+            throw new RuntimeException("Product not found on page: " + productName);
+        }
+        product.findElement(By.cssSelector("button:last-of-type")).click();
         getElement(show);
         popDisplay(display);
     }

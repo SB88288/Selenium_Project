@@ -20,17 +20,27 @@ public class AbstractPage {
         PageFactory.initElements(driver,this);
 
     }
+//    public void getclickable(WebElement findby){
+//        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+//        wait.until(ExpectedConditions.elementToBeClickable(findby));
+//    }
+
     public void getElement(By findby){
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(findby));
     }
     public void getErrorElement(WebElement findby){
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
         wait.until(ExpectedConditions.visibilityOf(findby));
     }
-    public void popDisplay(WebElement ele) throws InterruptedException {
-        Thread.sleep(1000);
+    public void popDisplay(WebElement ele) {
+        System.out.println("Toast message:"+ele.getText());
     }
+//public void waitForToast(By findby) {
+//    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+//    wait.until(ExpectedConditions.invisibilityOfElementLocated(findby));
+//}
+
     @FindBy(css ="[routerlink*='cart']")
     WebElement Cart;
     public CartPage GotoCartButton(){
